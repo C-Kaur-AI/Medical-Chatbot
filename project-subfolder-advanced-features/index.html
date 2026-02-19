@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digit Neural Network Visualizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>Digit Neural Network Visualizer</h1>
+        <p>
+          Draw any number (0-9), inspect layer activity, and watch how weighted
+          neural connections produce the final prediction.
+        </p>
+      </header>
+
+      <section class="layout">
+        <article class="panel draw-panel">
+          <h2>1) Draw a Digit</h2>
+          <canvas id="drawCanvas" width="420" height="420" aria-label="Drawing canvas"></canvas>
+
+          <div class="controls controls-grid">
+            <label>
+              Brush size
+              <input id="brushSize" type="range" min="1" max="5" step="0.1" value="2.4" />
+            </label>
+            <label class="check">
+              <input id="normalizeToggle" type="checkbox" checked />
+              Normalize + center
+            </label>
+            <label class="check">
+              <input id="heatmapToggle" type="checkbox" />
+              Heatmap overlay
+            </label>
+          </div>
+
+          <div class="controls button-row">
+            <button id="undoBtn" type="button">Undo (Z)</button>
+            <button id="redoBtn" type="button">Redo (Shift+Z)</button>
+            <button id="clearBtn" type="button">Clear (C)</button>
+          </div>
+
+          <div class="controls button-row">
+            <button id="exportPngBtn" type="button">Export PNG</button>
+            <button id="exportJsonBtn" type="button">Export JSON</button>
+            <button id="importJsonBtn" type="button">Import JSON</button>
+            <input id="importFileInput" type="file" accept="application/json" hidden />
+          </div>
+
+          <div class="controls snapshot-row">
+            <button id="saveSnapshotBtn" type="button">Save Snapshot</button>
+            <select id="snapshotSelect" aria-label="Saved snapshots"></select>
+            <button id="loadSnapshotBtn" type="button">Load</button>
+            <button id="deleteSnapshotBtn" type="button">Delete</button>
+          </div>
+        </article>
+
+        <article class="panel prediction-panel">
+          <h2>2) Prediction + Confidence</h2>
+          <div class="prediction-main">
+            <div class="digit-chip" id="predDigit">-</div>
+            <div>
+              <div class="confidence-title">Confidence</div>
+              <div id="predConfidence" class="confidence-value">0.0%</div>
+            </div>
+          </div>
+
+          <ol id="top3List" class="top3-list"></ol>
+          <div id="probabilityBars" class="bars"></div>
+
+          <div class="preview-grid">
+            <div class="preview-card">
+              <h3>Raw 28x28</h3>
+              <canvas id="rawPreview" width="140" height="140"></canvas>
+            </div>
+            <div class="preview-card">
+              <h3>Normalized 28x28</h3>
+              <canvas id="normalizedPreview" width="140" height="140"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel network-panel">
+          <h2>3) Network Activity</h2>
+          <div class="controls controls-grid">
+            <label>
+              Connection sensitivity
+              <input
+                id="connectionThreshold"
+                type="range"
+                min="0"
+                max="0.12"
+                step="0.002"
+                value="0.018"
+              />
+            </label>
+            <label class="check">
+              <input id="animateToggle" type="checkbox" checked />
+              Animate flow
+            </label>
+          </div>
+
+          <canvas id="networkCanvas" width="1120" height="420" aria-label="Network visualization"></canvas>
+          <p id="explanation" class="explanation"></p>
+        </article>
+      </section>
+
+      <footer class="footer-note">
+        Shortcuts: <strong>Z</strong> undo, <strong>Shift+Z</strong> redo, <strong>C</strong> clear,
+        <strong>S</strong> save snapshot, <strong>E</strong> export PNG.
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
